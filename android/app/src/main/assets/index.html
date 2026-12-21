@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#f2f2f7">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self' blob: https://nesh-proxy.hundalprabh07.workers.dev wss://nesh-proxy.hundalprabh07.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Nesh</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<script src="boot.js"></script>
+  <script src="vault.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="shell.css">
+<script type="application/json" id="nesh-config">{"transport":"nostr","proxy":"https://nesh-proxy.hundalprabh07.workers.dev","maxRelays":6,"topicWindow":3600,"relays":["wss://relay.damus.io","wss://nos.lol","wss://relay.primal.net","wss://nostr.mom","wss://offchain.pub","wss://relay.nostr.band","wss://relay.snort.social","wss://purplerelay.com","wss://relay.0xchat.com"],"ice":[],"blossom":["https://blossom.primal.net","https://nostr.download","https://blossom.band","https://cdn.satellite.earth"],"blossomMax":52428800}</script>
+</head>
+<body data-view="home">
+<svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol><symbol id="i-logo" viewBox="0 0 32 32"><path d="M16 8.5a7.5 7.5 0 1 1-7.5 7.5"/><path d="M16 2.5a13.5 13.5 0 1 1-13.5 13.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-radio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20h.01M17 20h.01"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+    <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M2 2l20 20"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 1 10-10c0 3-2 4-4 4h-2a2 2 0 0 0-1.4 3.4c.6.6.5 2.6-2.6 2.6z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="7" r="1"/><circle cx="16.5" cy="11" r="1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-5.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6m0-6 6 6"/></symbol>
+    <symbol id="i-fingerprint" viewBox="0 0 24 24"><path d="M12 11v4a6 6 0 0 1-1.5 4M8 15c0-2.2 1.8-4 4-4s4 1.8 4 4c0 1.6-.4 3.1-1.2 4.4M5 15a7 7 0 0 1 14 0c0 1.4-.2 2.6-.6 3.8M4 11a8 8 0 0 1 16 0M9 21c.8-1.2 1.3-2.6 1.5-4"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  </defs>
+</svg>
+<main id="app">
+  <section id="home" class="view active" aria-label="Nesh">
+    <header class="ah-bar">
+      <div class="wordmark"><svg class="ic"><use href="#i-logo"/></svg><span>nesh</span></div>
+      <span class="eyebrow"><svg class="ic"><use href="#i-shield"/></svg>End-to-end encrypted</span>
+      <button class="btn icon quiet" data-act="theme" aria-label="Switch light / dark"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+    </header>
+
+    <div class="ah-pages">
+      <section class="ah-page on" id="page-chats" data-page="chats" aria-label="Chats">
+        <h2 class="ah-title">Chats</h2>
+        <div class="ah-quick" id="tile-start">
+          <button type="button" class="ah-q" id="q-group"><span class="ah-qi indigo"><svg class="ic"><use href="#i-users"/></svg></span><b>New group</b></button>
+          <button type="button" class="ah-q" id="q-pair"><span class="ah-qi gold"><svg class="ic"><use href="#i-key"/></svg></span><b>Pair room</b></button>
+          <button type="button" class="ah-q" id="q-scan"><span class="ah-qi navy"><svg class="ic"><use href="#i-qr"/></svg></span><b>Scan QR</b></button>
+          <button type="button" class="ah-q" id="q-code"><span class="ah-qi green"><svg class="ic"><use href="#i-arrow"/></svg></span><b>Enter code</b></button>
+        </div>
+        <button type="button" class="ah-me" id="ah-me" aria-label="Change your name">
+          <span id="ah-me-av" class="av">?</span>
+          <span class="ah-me-t"><small>You appear as</small><b id="ah-me-name">…</b></span>
+          <span class="ah-me-go">Edit</span>
+        </button>
+
+        <section class="sec native-only shield" id="shield" aria-label="Your shield" hidden></section>
+
+        <section id="my-rooms" class="sec" hidden>
+          <h3 class="sec-h"><span>Your rooms</span><span id="my-rooms-n" class="pill">0</span></h3>
+          <div class="card">
+            <div id="my-rooms-list" class="nearby-list rooms-list"></div>
+            <p class="hint">Saved only on this device. Tap ✕ to delete one.</p>
+          </div>
+        </section>
+
+        <article class="ah-hero" id="chats-empty">
+          <div class="ah-hero-copy">
+            <span class="eyebrow light"><svg class="ic"><use href="#i-shield"/></svg>No accounts</span>
+            <h1>Private chat, no phone number</h1>
+            <p class="lede">Create a room, share the link and start talking. Messages are encrypted on your device.</p>
+            <button id="btn-continue" class="btn cta lg" type="button"><span>Get started</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+          </div>
+          <img class="ah-phone" src="img/cut-phone.webp" alt="" width="568" height="672" decoding="async">
+        </article>
+      </section>
+
+      <section class="ah-page" id="page-new" data-page="new" aria-label="New chat">
+        <h2 class="ah-title">New chat</h2>
+        <section class="sec" id="tile-create">
+          <div class="card plain">
+            <div>
+              <label class="lbl" for="name-input">Your name</label>
+              <div class="field"><input id="name-input" type="text" maxlength="20" autocomplete="nickname" spellcheck="false" placeholder="Your name" aria-label="Your name"></div>
+            </div>
+            <button id="btn-create" class="btn cta xl"><svg class="ic"><use href="#i-chat"/></svg><span>Create group room</span></button>
+          </div>
+          <div class="pair">
+            <span class="pair-art" aria-hidden="true"></span>
+            <div class="pair-body">
+              <span class="badge glass"><svg class="ic"><use href="#i-key"/></svg></span>
+              <h2>Two-person room</h2>
+              <p>One invite, used once. Then it seals.</p>
+              <button id="btn-create-duo" class="btn glass lg"><svg class="ic"><use href="#i-key"/></svg><span>Create pair room</span></button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="ah-page" id="page-join" data-page="join" aria-label="Join a room">
+        <h2 class="ah-title">Join a room</h2>
+        <section class="sec" id="tile-join">
+          <div class="card plain">
+            <div class="join-row">
+              <div class="field grow"><input id="code-input" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Room code"></div>
+              <button id="btn-join" class="btn cta icon xl" disabled aria-label="Ask to join"><svg class="ic"><use href="#i-arrow"/></svg></button>
+            </div>
+            <p class="hint">Someone inside approves you with an emoji check.</p>
+            <button type="button" id="btn-scan" class="scan-card" aria-label="Scan a QR code to join">
+              <span class="scan-t"><b>Scan QR to join</b><small>Use your camera to scan an invite</small></span>
+              <span class="scan-ic"><svg class="ic"><use href="#i-qr"/></svg></span>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="ah-page" id="page-near" data-page="near" aria-label="Nearby">
+        <h2 class="ah-title">Nearby</h2>
+        <section class="sec" id="tile-near">
+          <h3 class="sec-h"><span id="nearby-title">Nearby on your WiFi</span><span id="net-pill" class="pill">checking</span><button id="btn-rescan" class="btn icon sm quiet" aria-label="Look again"><svg class="ic"><use href="#i-radio"/></svg></button></h3>
+          <div class="card">
+            <div id="scope-bar" class="scope" hidden><button id="scope-world" class="on" type="button">Worldwide</button><button id="scope-near" type="button">Near me</button><button id="scope-wifi" type="button">My WiFi</button></div>
+            <p id="scope-note" class="hint scope-note" hidden></p>
+            <div id="nearby-list" class="nearby-list"><div class="nearby-empty"><span class="radar"><i></i><i></i><i></i></span><p>Looking for rooms on this network…</p></div></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="ah-page" id="page-more" data-page="more" aria-label="More">
+        <h2 class="ah-title">More</h2>
+
+        <section class="sec native-only">
+          <h3 class="sec-h">Security</h3>
+          <div class="card ah-rows">
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-lock"/></svg></span><span class="ah-rt"><b>Lock Nesh</b><small>Ask for fingerprint, face or your PIN every time you open it</small></span><input type="checkbox" id="set-lock"><i class="ah-sw"></i></label>
+            <button type="button" class="ah-row" id="set-pin"><span class="ah-ri"><svg class="ic"><use href="#i-key"/></svg></span><span class="ah-rt"><b>App PIN</b><small id="set-pin-s">Your own PIN. The phone’s screen-lock PIN will no longer open Nesh</small></span><span class="ah-go" id="set-pin-b">Set</span></button>
+            <button type="button" class="ah-row" id="set-pin-rm" hidden><span class="ah-ri"><svg class="ic"><use href="#i-x"/></svg></span><span class="ah-rt"><b>Remove PIN</b><small id="set-pin-rm-s">Go back to the phone’s screen lock</small></span><span class="ah-go" id="set-pin-rm-b">Remove</span></button>
+            <label class="ah-row" hidden><span class="ah-ri"><svg class="ic"><use href="#i-fingerprint"/></svg></span><span class="ah-rt"><b>Allow fingerprint or face</b><small>Quick unlock. Only enrolled biometrics, never the phone PIN</small></span><input type="checkbox" id="set-bio"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-lock"/></svg></span><span class="ah-rt"><b>Lock instantly</b><small>Ask for your fingerprint or screen lock as soon as you leave</small></span><input type="checkbox" id="set-fast"><i class="ah-sw"></i></label>
+            <label class="ah-row" hidden><span class="ah-ri"><svg class="ic"><use href="#i-flame"/></svg></span><span class="ah-rt"><b>Erase Nesh after 10 wrong PINs</b><small>Wipes every room and key on this phone</small></span><input type="checkbox" id="set-pinwipe"><i class="ah-sw"></i></label>
+            <button type="button" class="ah-row" id="set-duress" hidden><span class="ah-ri"><svg class="ic"><use href="#i-flame"/></svg></span><span class="ah-rt"><b>Duress PIN</b><small id="set-duress-s">A second PIN that silently erases everything and opens an empty Nesh</small></span><span class="ah-go" id="set-duress-b">Set</span></button>
+            <button type="button" class="ah-row" id="set-duress-rm" hidden><span class="ah-ri"><svg class="ic"><use href="#i-x"/></svg></span><span class="ah-rt"><b>Remove duress PIN</b><small>Turn the emergency PIN off</small></span><span class="ah-go">Remove</span></button>
+            <label class="ah-row" hidden><span class="ah-ri"><svg class="ic"><use href="#i-lock"/></svg></span><span class="ah-rt"><b>Shake to lock</b><small>Shake the phone and Nesh locks at once</small></span><input type="checkbox" id="set-shake"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-keyboard"/></svg></span><span class="ah-rt"><b>Scrambled keyboard</b><small>Nesh’s own keyboard with keys in a new order each time, so typing cannot be read from video</small></span><input type="checkbox" id="set-kb"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-shield"/></svg></span><span class="ah-rt"><b>Block screen-reading apps</b><small>Stops other apps with accessibility access from reading your chats. Turn off if you use a screen reader like TalkBack</small></span><input type="checkbox" id="set-a11y"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-zap"/></svg></span><span class="ah-rt"><b>Data saver</b><small>Photos and voice notes load only when you tap them. Saves battery and data</small></span><input type="checkbox" id="set-lite"><i class="ah-sw"></i></label>
+            <button type="button" class="ah-row" id="set-media"><span class="ah-ri"><svg class="ic"><use href="#i-x"/></svg></span><span class="ah-rt"><b>Saved media</b><small id="set-media-s">Encrypted photos, videos and voice notes kept on this phone</small></span><span class="ah-go">Clear</span></button>
+            <button type="button" class="ah-row" id="set-scan"><span class="ah-ri"><svg class="ic"><use href="#i-shield"/></svg></span><span class="ah-rt"><b>Security check</b><small id="set-scan-s">Looks for risky apps and settings on this phone</small></span><span class="ah-go">Run</span></button>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-eyeoff"/></svg></span><span class="ah-rt"><b>Privacy blur</b><small>Blurs messages and media on screen so people nearby cannot read them. Tap a message to peek for a few seconds</small></span><input type="checkbox" id="set-blur"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-eyeoff"/></svg></span><span class="ah-rt"><b>Hide in screenshots</b><small>Blocks screenshots and blanks the app switcher</small></span><input type="checkbox" id="set-secure"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-copy"/></svg></span><span class="ah-rt"><b>Clear copied links</b><small>Wipes invite links and codes from the clipboard after a minute</small></span><input type="checkbox" id="set-clip"><i class="ah-sw"></i></label>
+          </div>
+        </section>
+
+        <section class="sec native-only">
+          <h3 class="sec-h">Alerts and connection</h3>
+          <div class="card ah-rows">
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-bell"/></svg></span><span class="ah-rt"><b>Alerts when Nesh is closed</b><small>Listens quietly for new messages after you close the app. Shows only “New message”</small></span><input type="checkbox" id="set-bg"><i class="ah-sw"></i></label>
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-zap"/></svg></span><span class="ah-rt"><b>Stay online in open room</b><small>Keep the room you are in connected while Nesh is in the background</small></span><input type="checkbox" id="set-alive"><i class="ah-sw"></i></label>
+            <button type="button" class="ah-row" id="set-notif"><span class="ah-ri"><svg class="ic"><use href="#i-bell"/></svg></span><span class="ah-rt"><b>Notifications</b><small id="set-notif-s">Checking…</small></span><span class="ah-go" id="set-notif-b">Allow</span></button>
+            <button type="button" class="ah-row" id="set-batt"><span class="ah-ri"><svg class="ic"><use href="#i-timer"/></svg></span><span class="ah-rt"><b>Battery</b><small>Let Nesh run in the background without being stopped</small></span><span class="ah-go">Open</span></button>
+          </div>
+        </section>
+
+        <section class="sec native-only">
+          <h3 class="sec-h">Media and permissions</h3>
+          <div class="card ah-rows">
+            <label class="ah-row"><span class="ah-ri"><svg class="ic"><use href="#i-image"/></svg></span><span class="ah-rt"><b>Save received photos and videos</b><small>Puts them in your gallery (Pictures and Movies, Nesh folder) automatically. Off by default</small></span><input type="checkbox" id="set-save"><i class="ah-sw"></i></label>
+            <button type="button" class="ah-row" id="set-app"><span class="ah-ri"><svg class="ic"><use href="#i-gear"/></svg></span><span class="ah-rt"><b>App permissions</b><small>Camera, microphone, location</small></span><span class="ah-go">Open</span></button>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h3 class="sec-h">Recovery kit</h3>
+          <div class="card ah-rows">
+            <button type="button" class="ah-row" id="set-kit-make"><span class="ah-ri"><svg class="ic"><use href="#i-key"/></svg></span><span class="ah-rt"><b>Back up my rooms</b><small>One locked text holds every room. Restore it on a new phone, no account needed</small></span><span class="ah-go">Create</span></button>
+            <button type="button" class="ah-row" id="set-kit-load"><span class="ah-ri"><svg class="ic"><use href="#i-download"/></svg></span><span class="ah-rt"><b>Restore from a kit</b><small>Paste your kit and passphrase to bring your rooms back</small></span><span class="ah-go">Restore</span></button>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h3 class="sec-h">Appearance</h3>
+          <div class="card ah-rows">
+            <button type="button" class="ah-row" data-act="theme"><span class="ah-ri"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></span><span class="ah-rt"><b>Light / dark</b><small>Switch the look of the app</small></span><span class="ah-go">Switch</span></button>
+          </div>
+        </section>
+
+        <section class="sec">
+          <h3 class="sec-h">Help and community</h3>
+          <div class="card ah-rows">
+            <a class="ah-row" href="mailto:reports@guhya.space?subject=Nesh%20bug%20report%20or%20question" target="_blank" rel="noopener noreferrer"><span class="ah-ri"><svg class="ic"><use href="#i-mail"/></svg></span><span class="ah-rt"><b>Report a bug or ask</b><small>reports@guhya.space</small></span></a>
+            <a class="ah-row" href="https://guhya.space/donate-us" target="_blank" rel="noopener noreferrer"><span class="ah-ri"><svg class="ic"><use href="#i-zap"/></svg></span><span class="ah-rt"><b>Contribute to Nesh</b><small>Support development</small></span></a>
+            <a class="ah-row" href="https://github.com/prabh2007/nesh" target="_blank" rel="noopener noreferrer"><span class="ah-ri"><svg class="ic"><use href="#i-book"/></svg></span><span class="ah-rt"><b>Source code</b><small>Nesh is open source</small></span></a>
+            <a class="ah-row" href="https://nesh.guhya.space/LICENSE.txt" target="_blank" rel="noopener noreferrer"><span class="ah-ri"><svg class="ic"><use href="#i-book"/></svg></span><span class="ah-rt"><b>Open-source license</b><small>GNU AGPL v3.0</small></span></a>
+          </div>
+        </section>
+
+        <section class="sec s-feat">
+          <h3 class="sec-h"><span>Built in</span><a class="feat-chip sm" href="https://nesh.guhya.space/features/"><picture><img src="img/features-icon.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></picture><span>View features</span></a></h3>
+          <div class="card list">
+            <div class="lrow"><span class="l-ico gold"><svg class="ic"><use href="#i-flame"/></svg></span><div><b>Burn &amp; vanish</b><p>Messages that expire. Rooms you can erase for everyone.</p></div></div>
+            <div class="lrow"><span class="l-ico indigo"><svg class="ic"><use href="#i-lock"/></svg></span><div><b>No accounts, no tracking</b><p>Keys never leave your invite link.</p></div></div>
+          </div>
+        </section>
+
+        <section class="sec s-priv" id="tile-privacy">
+          <div class="priv2">
+            <div class="iphide">
+              <p class="iphide-lead"><b>Your IP stays hidden.</b> We use a proxy in between, so relays and other people only see the proxy. Your IP is never shown publicly.</p>
+              <ol class="tiers">
+                <li><span class="tier-n">1</span><div><b>Use a VPN</b><p>Changes the IP your provider and websites see.</p></div></li>
+                <li><span class="tier-n">2</span><div><b>Use Tor Browser</b><p>Hides your IP and is stronger than a VPN.</p></div></li>
+                <li class="best"><span class="tier-n">3</span><div><b>Use our .onion</b><p>Best option. Your IP never reaches us or the relays.</p><a class="tor-chip tier-cta" href="torbrowser/"><img src="img/tor-onion.webp" alt="" width="18" height="18"><span>Open Tor .onion</span></a></div></li>
+              </ol>
+            </div>
+            <div class="tor-cmp">
+              <h3>How Tor protects you</h3>
+              <div class="tor-cmp-grid">
+                <div class="tor-card">
+                  <span class="tor-tag">Tor Browser</span>
+                  <p>Your traffic passes through <b>3 computers</b> around the world. Your IP <b>never reaches our proxy</b>. It only sees the address of the last computer, the exit node.</p>
+                </div>
+                <div class="tor-card best">
+                  <span class="tor-tag">Our .onion</span>
+                  <p>Even stronger. Your traffic never leaves Tor, so your <b>IP stays completely hidden</b>. All anyone can see is scrambled data, an unreadable blob that can’t be decrypted. It shows no content, names or signs of who you are.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <p class="foot">Nesh by Guhya Technologies. No accounts, no tracking. Rooms you keep are saved only on this device.<span id="ah-ver" class="ah-ver"></span></p>
+        <section class="sec s-links">
+          <nav class="more-links" aria-label="About Nesh">
+            <a href="https://nesh.guhya.space/privacy/">Privacy</a><a href="https://guhya.space/contact">Contact</a><a href="https://nesh.guhya.space/how-it-works/">How it works</a><a href="https://nesh.guhya.space/docs/">Docs</a>
+          </nav>
+        </section>
+      </section>
+    </div>
+
+    <nav class="dock" aria-label="Main">
+      <button type="button" data-go="chats" class="on" aria-label="Chats"><svg class="ic"><use href="#i-chat"/></svg><span>Chats</span></button>
+      <button type="button" data-go="new" aria-label="New chat"><svg class="ic"><use href="#i-plus"/></svg><span>New</span></button>
+      <button type="button" data-go="join" aria-label="Join"><svg class="ic"><use href="#i-arrow"/></svg><span>Join</span></button>
+      <button type="button" data-go="near" aria-label="Nearby"><svg class="ic"><use href="#i-radio"/></svg><span>Nearby</span></button>
+      <button type="button" data-go="more" aria-label="More"><svg class="ic"><use href="#i-more"/></svg><span>More</span></button>
+    </nav>
+  </section>
+  <section id="room" class="view" aria-label="Chat room">
+    <aside id="side" class="side" aria-label="Room details">
+      <div class="side-top">
+        <button class="btn icon sm only-mobile" id="side-close" aria-label="Back to chat"><svg class="ic"><use href="#i-back"/></svg></button>
+        <b class="side-title only-mobile">Room info</b>
+        <div class="wordmark sm"><svg class="ic"><use href="#i-logo"/></svg><span>nesh</span></div>
+        <div class="side-actions">
+          <button class="btn icon sm" data-act="theme" aria-label="Switch light / dark"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+        </div>
+      </div>
+      <div class="me-card">
+        <div id="me-av" class="av lg">?</div>
+        <div class="me-info"><label for="me-name" class="label">Your name</label><div class="field slim"><input id="me-name" maxlength="20" spellcheck="false"></div></div>
+      </div>
+      <section class="block seal-block">
+        <h2>Safety code</h2>
+        <div id="safety"></div>
+        <p class="hint">Everyone in this room sees the same six emoji. If yours are different, you aren’t in the same room.</p>
+      </section>
+      <section class="block" id="invite-block">
+        <h2>Invite</h2>
+        <p id="duo-note" class="hint" hidden></p>
+        <div class="qr-wrap"><div id="qr" class="qr"></div></div>
+        <div class="code-row"><b id="room-code" class="code">······</b><button class="btn icon sm" id="copy-code" aria-label="Copy room code"><svg class="ic"><use href="#i-copy"/></svg></button></div>
+        <p id="local-warn" class="warn" hidden>You’re on <b>localhost</b>. Phones can’t reach that address.</p>
+        <div class="share-row">
+          <button class="btn sm" id="copy-link"><svg class="ic"><use href="#i-key"/></svg><span>Copy secure link</span></button>
+          <button class="btn sm" id="share-link"><svg class="ic"><use href="#i-share"/></svg><span>Share</span></button>
+        </div>
+        <p class="hint">The link carries the key after the “#”, which browsers never send to any server.</p>
+      </section>
+      <section class="block">
+        <h2><span>In this room</span><span id="people-count" class="pill">1</span></h2>
+        <ul id="people-list"></ul>
+      </section>
+      <section class="block" id="rules-block">
+        <h2><span>Who can join</span></h2>
+        <div class="opt-list" role="radiogroup" aria-label="Who lets new people in">
+          <label class="opt"><input type="radio" name="ap" value="auto" checked><i></i><span><b>One at a time</b><small>The request goes to one member, then the next if there is no answer in 20 s.</small></span></label>
+          <label class="opt"><input type="radio" name="ap" value="all"><i></i><span><b>Everyone</b><small>All members see it. The first answer decides.</small></span></label>
+          <label class="opt"><input type="radio" name="ap" value="lock"><i></i><span><b>Locked</b><small>Nobody new can join.</small></span></label>
+        </div>
+        <label class="row toggle"><span class="row-t"><svg class="ic"><use href="#i-shield"/></svg>A second member must agree</span><input type="checkbox" id="tg-q"><i></i></label>
+        <p class="hint">Nobody owns this room. Every member is equal and any member can change this.</p>
+      </section>
+      <section class="block" id="perm-block">
+        <h2><span>Permissions</span></h2>
+        <div id="perm-list" class="perm-list"></div>
+        <p class="hint">Asked only when you use a feature. Nothing is recorded or sent unless you tap it.</p>
+      </section>
+      <section class="block" id="bg-block">
+        <h2><span>Chat background</span><span id="bg-cur" class="pill">Classic</span></h2>
+        <div id="bg-picker" class="bgp"></div>
+      </section>
+      <details class="block fold" open>
+        <summary><span class="fold-t">Privacy &amp; messages<small>Vanishing, receipts, offline delivery</small></span></summary>
+        <label class="row"><span class="row-t"><svg class="ic"><use href="#i-timer"/></svg>Vanishing messages</span>
+          <select id="sel-ttl" aria-label="Vanishing messages"><option value="0">Off</option><option value="30">30 seconds</option><option value="300">5 minutes</option><option value="3600">1 hour</option><option value="86400">1 day</option></select></label>
+        <label class="row toggle" title="On: chat is saved on this device and sent to people who are offline. Off: simple mode, nothing saved, only people online now get messages"><span class="row-t"><svg class="ic"><use href="#i-mail"/></svg>Save chat &amp; deliver offline (off = simple mode)</span><input type="checkbox" id="tg-mbox" checked><i></i></label>
+        <label class="row toggle" title="Off: people won’t see when you have read their messages (you still confirm they were received)"><span class="row-t"><svg class="ic"><use href="#i-info"/></svg>Send read receipts (Seen)</span><input type="checkbox" id="tg-rcpt" checked><i></i></label>
+        <label class="row toggle" title="Off: people won’t see when you are typing"><span class="row-t"><svg class="ic"><use href="#i-info"/></svg>Show when I’m typing</span><input type="checkbox" id="tg-typ" checked><i></i></label>
+      </details>
+      <details class="block fold">
+        <summary><span class="fold-t">Alerts<small>Sounds</small></span></summary>
+        <label class="row toggle"><span class="row-t"><svg class="ic"><use href="#i-radio"/></svg>Sound alerts</span><input type="checkbox" id="tg-sound" checked><i></i></label>
+      </details>
+      <details class="block fold">
+        <summary><span class="fold-t">Room visibility<small>Who can find this room</small></span></summary>
+        <label class="row toggle" id="row-discover"><span class="row-t"><svg class="ic"><use href="#i-radio"/></svg>Show room in Nearby</span><input type="checkbox" id="tg-discover" checked><i></i></label>
+        <label class="row" id="row-lobby"><span class="row-t"><svg class="ic"><use href="#i-radio"/></svg>List room publicly</span>
+          <select id="sel-lobby" aria-label="List room publicly"><option value="off">Private</option><option value="world">Worldwide</option><option value="near">Near me</option><option value="wifi">My WiFi</option></select></label>
+        <p class="hint">Public listing shows the room code and member count to anyone. Keep sensitive rooms Private.</p>
+      </details>
+      <details class="block fold">
+        <summary><span class="fold-t">Connection &amp; security<small>Links, keys, proxy</small></span></summary>
+        <label class="row toggle"><span class="row-t"><svg class="ic"><use href="#i-zap"/></svg>Direct links to devices</span><input type="checkbox" id="tg-direct" checked><i></i></label>
+        <label class="row toggle"><span class="row-t"><svg class="ic"><use href="#i-shield"/></svg>Links across the internet</span><input type="checkbox" id="tg-wan"><i></i></label>
+        <p id="hint-wan" class="hint">Lets people on other networks connect straight to you. A public STUN server and your peers see your IP address. Off keeps links on your WiFi.</p>
+        <label class="row toggle"><span class="row-t"><svg class="ic"><use href="#i-key"/></svg>New key when someone deletes the room</span><input type="checkbox" id="tg-strict" checked><i></i></label>
+        <button type="button" id="px-status" class="px-status" data-s="checking" aria-live="polite" title="Tap to check again"><i class="px-dot"></i><span class="px-txt"><b class="px-t">Checking proxy…</b><small class="px-s"></small></span><svg class="ic"><use href="#i-info"/></svg></button>
+        <div id="my-net" class="netcard" hidden></div>
+      </details>
+      <div class="side-end">
+        <button id="btn-burn" class="btn danger"><svg class="ic"><use href="#i-flame"/></svg><span>Burn room for everyone</span></button>
+        <button id="btn-leave" class="btn"><svg class="ic"><use href="#i-logout"/></svg><span>Delete room from this device</span></button>
+        <button id="btn-panic2" class="btn only-mobile" type="button"><svg class="ic"><use href="#i-eyeoff"/></svg><span>Panic: wipe Nesh data and close</span></button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+    <section class="chat">
+      <header class="chat-head">
+        <button class="btn icon sm only-mobile" id="btn-back" aria-label="Back to my rooms"><svg class="ic"><use href="#i-back"/></svg></button>
+        <div class="chat-title">
+          <b id="chat-title">Room</b>
+          <div class="chat-meta">
+            <span id="chat-sub" class="sub-line"><i class="dot"></i><em>Connecting</em></span>
+            <span id="bond-chip" class="chip bond" hidden><svg class="ic"><use href="#i-flame"/></svg><span></span></span>
+            <button id="ttl-chip" class="chip" hidden title="Vanishing messages"><svg class="ic"><use href="#i-timer"/></svg><span></span></button>
+          </div>
+        </div>
+        <div class="avatars" id="head-avatars"></div>
+        <button class="btn icon sm" id="btn-find" aria-label="Search this chat" title="Search this chat"><svg class="ic"><use href="#i-search"/></svg></button>
+        <button class="btn icon sm native-only" id="btn-call" hidden aria-label="Voice call" title="Voice call"><svg class="ic"><use href="#i-call"/></svg></button>
+        <button class="btn icon sm" id="btn-bg" aria-label="Chat background" title="Chat background"><svg class="ic"><use href="#i-palette"/></svg></button>
+        <button class="btn icon sm" id="btn-panic" aria-label="Panic: wipe Nesh data and close" title="Panic wipe"><svg class="ic"><use href="#i-eyeoff"/></svg></button>
+        <button class="btn icon sm only-mobile" id="btn-side" aria-label="Room details"><svg class="ic"><use href="#i-info"/></svg></button>
+      </header>
+      <div id="find" class="find" hidden>
+        <div class="find-bar"><svg class="ic"><use href="#i-search"/></svg><input id="find-q" type="search" placeholder="Search this chat" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search this chat"><button type="button" class="btn icon sm" id="find-x" aria-label="Close search"><svg class="ic"><use href="#i-x"/></svg></button></div>
+        <div id="find-r" class="find-r"></div>
+      </div>
+      <div id="requests" class="requests" aria-live="assertive"></div>
+      <div class="msgs-wrap">
+        <div id="messages" class="messages" role="log" aria-live="polite">
+          <div id="empty" class="empty">
+            <div class="empty-art"><span class="radar big"><i></i><i></i><i></i></span><svg class="ic"><use href="#i-lock"/></svg></div>
+            <h3 id="empty-h">Waiting for someone to join</h3>
+            <p id="empty-p"></p>
+            <div class="empty-actions">
+              <button class="btn primary" id="empty-share"><svg class="ic"><use href="#i-share"/></svg><span>Send invite</span></button>
+              <button class="btn only-mobile" id="empty-qr"><svg class="ic"><use href="#i-qr"/></svg><span>Show QR</span></button>
+            </div>
+          </div>
+        </div>
+        <button id="jump" class="btn icon jump" hidden aria-label="Jump to latest"><svg class="ic"><use href="#i-down"/></svg><i id="jump-n"></i></button>
+        <div id="drop" class="drop"><div><svg class="ic"><use href="#i-download"/></svg><b>Drop to send</b></div></div>
+      </div>
+      <div id="typing" class="typing" hidden><span class="tdots"><i></i><i></i><i></i></span><em></em></div>
+      <footer class="composer">
+        <div id="reply-bar" class="reply-bar" hidden>
+          <div class="rb-body"><b id="rb-who"></b><span id="rb-tx"></span></div>
+          <img id="rb-th" class="rb-th" alt="" hidden>
+          <button class="btn icon sm quiet" id="rb-x" type="button" aria-label="Cancel reply"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="rec-bar" class="rec-bar" hidden>
+          <span class="rec-dot"></span><b id="rec-time">0:00</b><span class="rec-wave"><i></i><i></i><i></i><i></i><i></i></span>
+          <button class="btn icon sm" id="rec-cancel" aria-label="Cancel"><svg class="ic"><use href="#i-x"/></svg></button>
+          <button class="btn icon sm primary" id="rec-send" aria-label="Send voice note"><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+        <div id="comp-main" class="comp-main">
+          <div class="tools">
+            <button class="btn icon" id="btn-file" aria-label="Attach file"><svg class="ic"><use href="#i-clip"/></svg></button>
+            <button class="btn icon" id="btn-img" aria-label="Send photo or video"><svg class="ic"><use href="#i-image"/></svg></button>
+            <button class="btn icon" id="btn-cam" aria-label="Take a photo"><svg class="ic"><use href="#i-camera"/></svg></button>
+          </div>
+          <div class="field grow comp-field"><textarea id="msg-input" rows="1" placeholder="Write a message" maxlength="4000" enterkeyhint="send"></textarea></div>
+          <button class="btn icon" id="btn-mic" aria-label="Record voice note"><svg class="ic"><use href="#i-mic"/></svg></button>
+          <button class="btn icon primary" id="btn-send" aria-label="Send" hidden><svg class="ic"><use href="#i-send"/></svg></button>
+        </div>
+      </footer>
+      <input type="file" id="file-in" hidden multiple>
+      <input type="file" id="img-in" accept="image/*,video/*" hidden multiple>
+      <input type="file" id="cam-in" accept="image/*,video/*" capture="environment" hidden>
+    </section>
+  </section>
+</main>
+<div id="modal" class="modal" hidden><div id="modal-card" class="modal-card" role="dialog" aria-modal="true"></div></div>
+<div id="lightbox" class="lightbox" hidden><button class="btn icon" id="lb-close" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button><img alt=""><a id="lb-dl" class="btn" download><svg class="ic"><use href="#i-download"/></svg><span>Save</span></a></div>
+<div id="toast" class="toast" role="status"></div>
+<div id="scan" class="scan" hidden role="dialog" aria-modal="true" aria-label="Scan invite QR">
+  <div class="scan-top"><button type="button" id="scan-close" class="btn icon" aria-label="Close scanner"><svg class="ic"><use href="#i-x"/></svg></button><b>Scan invite QR</b></div>
+  <div class="scan-stage"><video id="scan-video" playsinline muted></video><i class="scan-frame" aria-hidden="true"></i></div>
+  <p id="scan-msg" class="scan-msg" aria-live="polite"></p>
+  <div class="scan-actions">
+    <button type="button" id="scan-torch" class="btn" hidden aria-pressed="false"><svg class="ic"><use href="#i-zap"/></svg><span>Flashlight</span></button>
+    <button type="button" id="scan-pick" class="btn"><svg class="ic"><use href="#i-image"/></svg><span>Choose a photo</span></button>
+    <button type="button" id="scan-open" class="btn cta" hidden><span>Open invite</span><svg class="ic"><use href="#i-arrow"/></svg></button>
+  </div>
+  <input type="file" id="scan-file" accept="image/*" hidden>
+</div>
+<script src="qr.js"></script>
+<script src="nostr-crypto.js"></script>
+<script src="net.js"></script>
+<script src="strip.js"></script>
+<script src="blossom.js"></script>
+<script src="app.js"></script>
+<script src="media.js"></script>
+<script src="kb.js"></script>
+<script src="scan.js"></script>
+<script src="ui.js"></script>
+
+  <div id="kit-sheet" class="cs" hidden role="dialog" aria-modal="true" aria-labelledby="kit-t">
+    <div class="cs-back" data-close></div>
+    <div class="cs-card">
+      <div class="cs-grab"></div>
+      <div class="cs-hero"><span class="cs-ring"></span><span class="cs-ring r2"></span><span class="cs-ic"><svg class="ic"><use href="#i-key"/></svg></span></div>
+      <h3 id="kit-t"></h3>
+      <p class="cs-lead" id="kit-lead"></p>
+      <textarea id="kit-box" class="kit-in" rows="4" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+      <div class="kit-pw" id="kit-pw">
+        <input id="kit-pass" class="kit-in" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Passphrase, 10 or more characters">
+        <button type="button" class="kit-show" id="kit-show" aria-pressed="false">Show</button>
+      </div>
+      <div class="kit-msg" id="kit-msg" role="status"></div>
+      <button type="button" class="btn primary cs-go" id="kit-go"><span></span></button>
+      <button type="button" class="btn cs-no" id="kit-copy" hidden>Copy kit</button>
+      <button type="button" class="btn cs-no" data-close>Close</button>
+    </div>
+  </div>
+  <div id="lk-sheet" class="cs" hidden role="dialog" aria-modal="true" aria-labelledby="lk-t">
+    <div class="cs-back" data-close></div>
+    <div class="cs-card">
+      <div class="cs-grab"></div>
+      <div class="cs-hero"><span class="cs-ring lk-ring"></span><span class="cs-ring r2 lk-ring"></span><span class="cs-ic lk-ic"><svg class="ic"><use href="#i-shield"/></svg></span></div>
+      <h3 id="lk-t">Check this link first</h3>
+      <div class="lk-dom" id="lk-dom"></div>
+      <ul class="cs-list" id="lk-list"></ul>
+      <button type="button" class="btn primary cs-go" id="lk-no" data-close><span>Go back</span></button>
+      <button type="button" class="btn cs-no lk-open" id="lk-open">Open anyway</button>
+      <button type="button" class="btn cs-no" id="lk-copy">Copy link</button>
+    </div>
+  </div>
+  <div id="call-sheet" class="cs" hidden role="dialog" aria-modal="true" aria-labelledby="cs-t">
+    <div class="cs-back" data-close></div>
+    <div class="cs-card">
+      <div class="cs-grab"></div>
+      <div class="cs-hero"><span class="cs-ring"></span><span class="cs-ring r2"></span><span class="cs-ic"><svg class="ic"><use href="#i-call"/></svg></span></div>
+      <h3 id="cs-t">Voice calls are in SimXmail</h3>
+      <p class="cs-lead">Nesh is made for simple private chat and file sharing, so it has no live voice calls. For calling, use the SimXmail app.</p>
+      <ul class="cs-list">
+        <li><span><svg class="ic"><use href="#i-shield"/></svg></span><div><b>Same security as Nesh</b><small>Private, end-to-end encrypted calls</small></div></li>
+        <li><span><svg class="ic"><use href="#i-key"/></svg></span><div><b>Just an email to start</b><small>Create your account with an email address</small></div></li>
+        <li><span><svg class="ic"><use href="#i-eyeoff"/></svg></span><div><b>No tracking</b><small>Nobody follows who you talk to</small></div></li>
+      </ul>
+      <button type="button" class="btn primary cs-go" id="cs-go"><svg class="ic"><use href="#i-call"/></svg><span>Get SimXmail</span></button>
+      <button type="button" class="btn cs-no" data-close>Not now</button>
+      <small class="cs-foot">Voice calls are coming to Nesh soon too.</small>
+    </div>
+  </div>
+<script src="shell.js"></script>
+<script src="shield.js"></script>
+</body>
+</html>
